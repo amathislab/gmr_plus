@@ -125,6 +125,8 @@ class GeneralMotionRetargeting:
         self.use_ik_match_table2 = ik_config["use_ik_match_table2"]
         self.human_scale_table = ik_config["human_scale_table"]
         self.ground = ik_config["ground_height"] * np.array([0, 0, 1])
+        # Cost of the soft task enforcing the model's joint equality constraints (couplings).
+        self.joint_equality_cost = float(ik_config.get("joint_equality_cost", 5.0))
 
         self.max_iter = 10
 
@@ -167,7 +169,7 @@ class GeneralMotionRetargeting:
             return
 
         eq_cost = np.zeros(model.neq)
-        eq_cost[joint_eq_ids] = 5.0
+        eq_cost[joint_eq_ids] = self.joint_equality_cost
         cur_task.append(EqualityConstraintTask(model, cost=eq_cost))
 
     def setup_retarget_configuration(self):
