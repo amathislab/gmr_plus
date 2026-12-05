@@ -21,3 +21,8 @@ In our ik config such as `smplx_to_g1.json`, you might find following params. I 
         ],
       ...
 ```
+
+Optional keys:
+```json
+"joint_equality_cost": 5.0 # cost of the soft IK task that enforces the robot model's joint equality constraints (e.g. coupled joints). Only used when the model has joint equalities. Default: 5.0
+```
